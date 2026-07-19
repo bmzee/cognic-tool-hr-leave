@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import importlib
+import tomllib
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+import cognic_tool_hr_leave.server as server_module
 from cognic_tool_hr_leave.server import build_server
 
 
@@ -16,6 +19,18 @@ def _env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("COGNIC_AUTH_MODE", "dev_insecure")
     monkeypatch.setenv("COGNIC_ENV", "dev")
     monkeypatch.setenv("COGNIC_OAUTH_AUDIENCE", "cognic-tool-hr-leave")
+
+
+def test_default_server_endpoint_matches_the_signed_manifest(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("COGNIC_MCP_PORT", raising=False)
+    monkeypatch.delenv("COGNIC_MCP_SERVER_URL", raising=False)
+    reloaded = importlib.reload(server_module)
+    manifest = tomllib.loads(Path("cognic-pack-manifest.toml").read_text(encoding="utf-8"))
+
+    assert reloaded._PORT == 8767
+    assert reloaded._SERVER_URL == manifest["tool"]["cognic"]["mcp"]["server_url"]
 
 
 async def test_public_schema_contains_only_the_four_business_fields(

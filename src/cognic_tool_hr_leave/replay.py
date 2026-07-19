@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 
@@ -16,7 +17,7 @@ class PersistedJtiStore:
 
     def _claim_sync(self, jti: str, *, exp: int, now: int) -> bool:
         self._path.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(self._path, timeout=10, isolation_level=None) as connection:
+        with closing(sqlite3.connect(self._path, timeout=10, isolation_level=None)) as connection:
             connection.execute("PRAGMA busy_timeout = 10000")
             connection.execute(
                 "CREATE TABLE IF NOT EXISTS action_context_jti ("

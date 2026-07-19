@@ -14,8 +14,8 @@ from .auth import select_token_verifier
 from .config import Config
 
 _HOST = os.environ.get("COGNIC_MCP_HOST", "127.0.0.1")
-_PORT = int(os.environ.get("COGNIC_MCP_PORT", "8765"))
-_SERVER_URL = os.environ.get("COGNIC_MCP_SERVER_URL", "http://127.0.0.1:8765/mcp")
+_PORT = int(os.environ.get("COGNIC_MCP_PORT", "8767"))
+_SERVER_URL = os.environ.get("COGNIC_MCP_SERVER_URL", "http://127.0.0.1:8767/mcp")
 _RAW_ARGUMENTS: ContextVar[dict[str, Any] | None] = ContextVar(
     "cognic_hr_leave_raw_arguments", default=None
 )
