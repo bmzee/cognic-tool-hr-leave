@@ -1,0 +1,43 @@
+[pack]
+pack_id = "cognic-tool-hr-leave"
+schema_version = 1
+kind = "tool"
+
+[identity]
+agent_id = "did:web:github.com:bmzee:cognic-tool-hr-leave"
+display_name = "Cognic HR Leave"
+provider_organization = "Cognic"
+provider_url = "https://github.com/bmzee/cognic-tool-hr-leave"
+
+[mcp]
+caching = false
+elicitation_form = false
+
+[data_governance]
+data_classes = ["internal"]
+purpose = "transaction_processing"
+retention_policy = "none"
+egress_allow_list = []
+
+[risk_tier]
+tier = "high_risk_custom"
+
+[supply_chain]
+attestation_paths = [
+    "attestations/cosign.sig",
+    "attestations/sbom.cdx.json",
+]
+
+[tool.cognic.mcp]
+transport = "streamable-http"
+auth = "oauth-prm"
+server_url = "http://127.0.0.1:8767/mcp"
+scopes = ["hr_leave.write"]
+resources_supported = false
+prompts_supported = false
+sampling_supported = false
+conformance_version = "1.0"
+
+[[tool.cognic.tools]]
+name = "apply_leave"
+capability_class = "action"

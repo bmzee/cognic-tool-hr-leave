@@ -1,0 +1,60 @@
+[project]
+name = "cognic-tool-hr-leave"
+version = "0.1.0"
+description = "Governed, approval-bound Oracle leave-request MCP tool."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Cognic", email = "zaighum@msn.com" }]
+dependencies = [
+    "mcp==1.27.0",
+    "uvicorn[standard]>=0.35",
+    "oracledb>=2.5",
+    "PyJWT[crypto]>=2.10,<3",
+    "joserfc==1.6.4",
+    "cryptography>=45",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=1",
+    "pytest-cov>=6",
+    "ruff>=0.9",
+    "mypy>=1.14",
+    "pip-licenses>=5",
+    "cognic-agentos @ git+https://github.com/bmzee/cognic-agentos@e5a3f0dbb83b467f555ab87be279635dcbc89713",
+]
+
+[project.entry-points."cognic.tools"]
+hr_leave = "cognic_tool_hr_leave:SERVER_DESCRIPTOR"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cognic_tool_hr_leave"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"cognic-pack-manifest.toml" = "cognic_tool_hr_leave/cognic-pack-manifest.toml"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["oracle: tests requiring a live Oracle Free database"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
